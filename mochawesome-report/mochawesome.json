@@ -1,0 +1,195 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-21T06:57:27.401Z",
+    "end": "2026-12-21T06:57:44.444Z",
+    "duration": 17043,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "7dd118e2-7337-42c7-9534-c0339ff466ec",
+      "title": "",
+      "fullFile": "D:\\Mini Bootcamp DigitalSkola\\Homework\\Sesi 9 - 17 Dec 2026\\testing\\automation.js",
+      "file": "\\testing\\automation.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+          "title": "Login & Add User Automation",
+          "fullFile": "D:\\Mini Bootcamp DigitalSkola\\Homework\\Sesi 9 - 17 Dec 2026\\testing\\automation.js",
+          "file": "\\testing\\automation.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Login & Add User Automation\"",
+              "fullTitle": "Login & Add User Automation \"before each\" hook in \"Login & Add User Automation\"",
+              "timedOut": false,
+              "duration": 1019,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.get(\"https://belajar-bareng.onrender.com/\");",
+              "err": {},
+              "uuid": "3cf5c9df-f1a1-4393-b623-a723b809211a",
+              "parentUUID": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Login & Add User Automation\"",
+              "fullTitle": "Login & Add User Automation \"after each\" hook in \"Login & Add User Automation\"",
+              "timedOut": false,
+              "duration": 27,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n  await driver.quit();\n}",
+              "err": {},
+              "uuid": "f0d27247-d21c-411f-b0eb-e754f6ede871",
+              "parentUUID": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Positive Test Case: Successful login with valid credentials",
+              "fullTitle": "Login & Add User Automation Positive Test Case: Successful login with valid credentials",
+              "timedOut": false,
+              "duration": 2109,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Isi username dan password\nawait driver.findElement(By.id(\"username\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"password\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"sign-in-submit\")).click();\nawait driver.sleep(2000); // Tunggu selama 2 detik sebelum melakukan assert\nlet listUsers = await driver.findElement(By.id(\"list-users-title\")).getText();\nassert.strictEqual(listUsers, \"List Users\", \"Wrong title after login with valid credentials\");",
+              "err": {},
+              "uuid": "a8fde372-128e-4a3d-a10b-469a58c2f9da",
+              "parentUUID": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Negative Test Case: Unsuccessful login with invalid credentials",
+              "fullTitle": "Login & Add User Automation Negative Test Case: Unsuccessful login with invalid credentials",
+              "timedOut": false,
+              "duration": 2103,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Isi username dan password yang salah\nawait driver.findElement(By.id(\"username\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"password\")).sendKeys(\"invalidpass\");\nawait driver.findElement(By.id(\"sign-in-submit\")).click();\nawait driver.sleep(2000); // Tunggu selama 2 detik sebelum melakukan assert\nlet errorMessage = await driver.findElement(By.css(\"[data-testid='toast-content']\")).getText();\nassert.strictEqual(errorMessage, \"Invalid username or password!\", \"Error message should be displayed for invalid credentials\");",
+              "err": {},
+              "uuid": "dd8fc1c4-ad0e-4d2b-bd96-9d0de0a3c346",
+              "parentUUID": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Positive Test Case: Add User with valid data",
+              "fullTitle": "Login & Add User Automation Positive Test Case: Add User with valid data",
+              "timedOut": false,
+              "duration": 4223,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Login terlebih dahulu\nawait driver.findElement(By.id(\"username\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"password\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"sign-in-submit\")).click();\nawait driver.sleep(1000); // Tunggu selama 1 detik sebelum melanjutkan\n// Klik tombol \"Add User\"\nawait driver.findElement(By.id(\"add-user-button\")).click();\nawait driver.sleep(1000); // Tunggu selama 1 detik sebelum melanjutkan\n// Generate random username\nlet randomString = Math.random().toString(36).substring(2, 8);\nlet username = `belajars${randomString}`;\n// Isi form Add User dengan data valid\nawait driver.findElement(By.id(\"add-username\")).sendKeys(username);\nawait driver.findElement(By.id(\"add-user-age\")).sendKeys(\"30\");\nawait driver.findElement(By.id(\"submit-new-user\")).click();\nusername = await driver.findElement(By.id(\"add-username\")).getAttribute(\"value\");\nawait driver.sleep(2000); // Tunggu selama 2 detik sebelum melakukan assert\nlet successMessage = await driver.findElement(By.css(\"[data-testid='toast-content']\")).getText();\nassert.strictEqual(successMessage, `User successfully added, Hi ${username}!`, \"Success message should be displayed after adding user\");",
+              "err": {},
+              "uuid": "2815b951-300c-4667-954d-b6d95dc0426f",
+              "parentUUID": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Negative Test Case: Add User with existing data",
+              "fullTitle": "Login & Add User Automation Negative Test Case: Add User with existing data",
+              "timedOut": false,
+              "duration": 4204,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Login terlebih dahulu\nawait driver.findElement(By.id(\"username\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"password\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"sign-in-submit\")).click();\nawait driver.sleep(1000); // Tunggu selama 1 detik sebelum melanjutkan\n// Klik tombol \"Add User\"\nawait driver.findElement(By.id(\"add-user-button\")).click();\nawait driver.sleep(1000); // Tunggu selama 1 detik sebelum melanjutkan\n// Isi form Add User dengan data yang sudah ada\nawait driver.findElement(By.id(\"add-username\")).sendKeys(\"Ridhwan\");\nawait driver.findElement(By.id(\"add-user-age\")).sendKeys(\"30\");\nawait driver.findElement(By.id(\"submit-new-user\")).click();\nlet username = await driver.findElement(By.id(\"add-username\")).getAttribute(\"value\");\nawait driver.sleep(2000); // Tunggu selama 2 detik sebelum melakukan assert\nlet errorMessage = await driver.findElement(By.css(\"[data-testid='toast-content']\")).getText();\nassert.strictEqual(errorMessage, `Username \"${username}\" already exists!`, \"Error message should be displayed for existing user\");",
+              "err": {},
+              "uuid": "256d2c7d-1fa2-469f-ad25-fa8919b3af83",
+              "parentUUID": "fae9ce3a-7c4d-4d69-9e03-4d5259f37756",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a8fde372-128e-4a3d-a10b-469a58c2f9da",
+            "dd8fc1c4-ad0e-4d2b-bd96-9d0de0a3c346",
+            "2815b951-300c-4667-954d-b6d95dc0426f",
+            "256d2c7d-1fa2-469f-ad25-fa8919b3af83"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12639,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 90000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 90000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
